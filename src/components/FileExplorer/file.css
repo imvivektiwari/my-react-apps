@@ -1,0 +1,19 @@
+.file-explorer-container{
+    border: 1px solid #ccc;
+    display: flex;
+    flex-direction: row;
+    min-height: 400px;
+}
+
+.file-explorer{
+    border-left: 1px solid #ccc;
+    margin-left: 10px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.file-content{
+    flex: 1;
+    padding: 10px;
+    border-left: 1px solid #ccc;
+}

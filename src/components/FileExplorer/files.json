@@ -1,0 +1,44 @@
+[
+    {
+        "name": "src",
+        "type": "folder",
+        "children": [
+            {
+                "name": "components",
+                "type": "folder",
+                "children": [
+                    {
+                        "name": "FileExplorer",
+                        "type": "folder",
+                        "children": [
+                            {
+                                "name": "FileExplorer.tsx",
+                                "type": "file",
+                                "content": "import React, { useState } from 'react';\nimport filesData from './files.json';\n\ninterface FileNode {\n  name: string;\n  type: 'file' | 'folder';\n  children?: FileNode[];\n}\n\nconst FileExplorer: React.FC = () => {\n  const [expandedFolders, setExpandedFolders] = useState<Set<string>>(new Set());\n\n  const toggleFolder = (path: string) => {\n    setExpandedFolders(prev => {\n      const newSet = new Set(prev);\n      if (newSet.has(path)) {\n        newSet.delete(path);\n      } else {\n        newSet.add(path);\n      }\n      return newSet;\n    });\n  };\n\n  const renderFileTree = (nodes: FileNode[], parentPath: string = '') => {\n    return (\n      <ul>\n        {nodes.map(node => {\n          const currentPath = `${parentPath}/${node.name}`;\n          if (node.type === 'folder') {\n            return (\n              <li key={currentPath}>\n                <span onClick={() => toggleFolder(currentPath)} style={{ cursor: 'pointer' }}>\n                  {expandedFolders.has(currentPath) ? '📂' : '📁'} {node.name}\n                </span>\n                {expandedFolders.has(currentPath) && node.children && renderFileTree(node.children, currentPath)}\n              </li>\n            );\n          } else {\n            return <li key={currentPath}>📄 {node.name}</li>;\n          }\n        })}\n      </ul>\n    );\n  };\n\n  return <div>{renderFileTree(filesData)}</div>;\n};\n\nexport default FileExplorer;"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "App.tsx",
+                "type": "file",
+                "content": "import './App.css'\nimport FileExplorer from './components/FileExplorer'\n\nfunction App() {\n\n  return (\n    <FileExplorer />\n   )\n}\n\nexport default App;"
+            }
+        ]
+    },
+    {
+        "name": "public",
+        "type": "folder",
+        "children": [
+            {
+                "name": "index.html",
+                "type": "file"
+            }
+        ]
+    },
+    {
+        "name": "package.json",
+        "type": "file"
+    }
+]
