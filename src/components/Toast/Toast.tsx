@@ -1,17 +1,20 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "./toast.css";
 
 type ToastTypes = {
   type?: string;
   heading?: string;
   subHeading?: string;
+  duration?: number;
 };
+
+type ToasterList = (ToastTypes & { id: string })[];
 
 const TOAST_EVENT = "toast-event";
 
 export const Toaster = () => {
-  const [state, setState] = useState<ToastTypes>({});
-  const [show, setShow] = useState<boolean>(false);
+  const [notifications, setNotifications] = useState<ToasterList>([]);
+  const timerRef = useRef<Record<string, number>>({});
 
   useEffect(() => {
     addEventListener(TOAST_EVENT, showNotification);
@@ -21,29 +24,64 @@ export const Toaster = () => {
     };
   }, []);
 
-  useEffect(() => {
-    if (!show) return;
-    const timerId = setTimeout(() => {
-      setShow(false);
-    }, 3000);
-
-    return () => clearTimeout(timerId);
-  }, [show]);
-
   const showNotification = (event: CustomEventInit) => {
-    setShow(true);
-    setState(event.detail as ToastTypes);
+    const notification = {
+      id: Date.now().toString(),
+      duration: 3000,
+      ...event.detail,
+    };
+
+    setNotifications((prev) => {
+      const queue = [...prev];
+      queue.push(notification);
+      return queue;
+    });
+
+    //close
+    const timerId = setTimeout(() => {
+      onClose(notification.id);
+    }, notification.duration);
+    timerRef.current[notification.id] = timerId;
   };
 
-  return <Toast show={show} state={state} />;
+  const onClose = useCallback((id: string) => {
+    const timerId = timerRef.current[id];
+    if (timerId) {
+      clearTimeout(timerId);
+      delete timerRef.current[id];
+    }
+
+    setNotifications((prev) => {
+      const newList = prev.filter((notification) => notification.id !== id);
+      return newList;
+    });
+  }, []);
+
+  return (
+    <>
+      <div className="toast-container">
+        {notifications.map((notification) => {
+          return (
+            <Toast
+              key={notification.id}
+              notification={notification}
+              onClose={onClose}
+            />
+          );
+        })}
+      </div>
+    </>
+  );
 };
 
 type ToastProps = {
-  show?: boolean;
-  state: ToastTypes;
+  notification?: ToastTypes & { id: string };
+  onClose: (id: string) => void;
 };
 
-const Toast = ({ show = false, state = {} }: ToastProps) => {
+const Toast = ({ notification, onClose }: ToastProps) => {
+  if (!notification) return;
+
   const getTypeClass = (type: string | undefined) => {
     switch (type) {
       case "SUCCESS":
@@ -51,18 +89,25 @@ const Toast = ({ show = false, state = {} }: ToastProps) => {
 
       case "ERROR":
         return "error";
-
+      case "INFO":
+        return "info";
+      case "WARNING":
+        return "warning";
       default:
         return type;
     }
   };
 
-  let typeClass = getTypeClass(state.type);
+  let typeClass = getTypeClass(notification.type);
 
   return (
-    <div className={`toaster ${typeClass} ${show ? "show" : ""}`}>
-      <p>{state?.heading}</p>
-      <p>{state?.subHeading}</p>
+    <div
+      className={`toaster ${typeClass}`}
+      onClick={() => onClose(notification.id)}
+    >
+      <p>{notification?.heading}</p>
+      <p>{notification?.subHeading}</p>
+      <span className="close-icon">X</span>
     </div>
   );
 };

@@ -1,24 +1,49 @@
-.toaster {
+.toast-container {
   position: fixed;
-  top: 5px;
-  right: -300px;
-  width: 200px;
-  height: 80px;
-  transition: right 500ms;
-  padding: 0 1rem;
+  top: 0.5rem;
+  right: 0.5rem;
 }
 
-.toaster.show {
-  right: 1rem;
-  transition: right 500ms;
+.toaster {
+  padding: 1rem;
+  width: 12rem;
+  border-radius: 0.5rem;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  position: relative;
+  margin: 1rem;
+  animation: slide 1s;
+  span {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    cursor: pointer;
+  }
 }
 
 .toaster.success {
   background-color: rgb(81, 231, 81);
-  color: #fff;
 }
 
 .toaster.error {
   background-color: rgb(235, 92, 92);
-  color: #fff;
+}
+
+.toaster.info {
+  background-color: rgb(64, 54, 215);
+}
+
+.toaster.warning {
+  background-color: rgb(249, 179, 50);
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
 }
