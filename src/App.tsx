@@ -1,3 +1,4 @@
+import Usage from "./components/AutoComplete/Usage";
 import { showNotification } from "./components/Toast/Toast";
 
 function App() {
@@ -11,24 +12,7 @@ function App() {
 
   return (
     <div>
-      <button
-        onClick={() =>
-          handleClick("success", "Success", "Successfully deleted")
-        }
-      >
-        Success
-      </button>
-      <button onClick={() => handleClick("error", "Error", "Server error")}>
-        Error
-      </button>
-      <button onClick={() => handleClick("info", "Info", "This is Info toast")}>
-        Info
-      </button>
-      <button
-        onClick={() => handleClick("warning", "Warning", "This is warning")}
-      >
-        Warning
-      </button>
+      <Usage />
     </div>
   );
 }
