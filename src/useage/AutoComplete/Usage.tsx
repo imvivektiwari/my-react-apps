@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import AutoComplete, { type AutoCommpleteOption } from "./AutoComplete";
+import AutoComplete, {
+  type AutoCommpleteOption,
+} from "../../components/AutoComplete/AutoComplete";
 import { getOptions, type UserType } from "./utils";
 
 const Usage = () => {

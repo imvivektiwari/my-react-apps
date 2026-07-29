@@ -1,4 +1,4 @@
-import type { AutoCommpleteOption } from "./AutoComplete";
+import type { AutoCommpleteOption } from "../../components/AutoComplete/AutoComplete";
 import options from "./options.json";
 
 export type UserType = {
