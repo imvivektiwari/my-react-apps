@@ -1,5 +1,11 @@
+import VirtualizedListDemo from './useage/VirtualedList';
+
 function App() {
-  return <div></div>;
+  return (
+    <div>
+      <VirtualizedListDemo />
+    </div>
+  );
 }
 
 export default App;
